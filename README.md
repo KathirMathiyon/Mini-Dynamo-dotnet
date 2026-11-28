@@ -17,6 +17,25 @@ Implemented:
 - Concurrent write handling
 - xUnit tests
 
+## Consistent Hashing ✅
+
+Implemented consistent hashing to distribute keys across cluster nodes while
+minimizing key movement when nodes join or leave.
+
+Virtual nodes are used to improve key distribution across physical nodes.
+
+### Concepts implemented
+
+- Stable SHA-256 hashing
+- Modulo hashing comparison
+- Consistent hash ring
+- Clockwise node lookup
+- Ring wraparound
+- Node addition and removal
+- Virtual nodes
+- Key distribution measurement
+- Redistribution testing
+
 ## Current Architecture
 
 MiniDynamo
@@ -37,8 +56,14 @@ MiniDynamo
 ## Roadmap
 
 - [x] Single-node key-value store
-- [ ] Consistent hashing
-- [ ] Virtual nodes
+- [x] Versioned values
+- [x] Tombstone deletion
+- [x] Concurrent writes
+- [x] Stable hashing
+- [x] Consistent hashing
+- [x] Node addition/removal
+- [x] Virtual nodes
+- [x] Key distribution testing
 - [ ] Replication
 - [ ] Quorum reads/writes
 - [ ] Vector clocks
