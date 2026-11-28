@@ -1,0 +1,8 @@
+<Solution>
+  <Folder Name="/Solution Items/">
+    <File Path=".gitignore" />
+  </Folder>
+  <Project Path="MiniDynamo.Core/MiniDynamo.Core.csproj" />
+  <Project Path="MiniDynamo.Storage/MiniDynamo.Storage.csproj" />
+  <Project Path="MiniDynamo.UnitTests/MiniDynamo.UnitTests.csproj" />
+</Solution>
