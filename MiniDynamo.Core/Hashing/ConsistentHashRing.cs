@@ -6,6 +6,8 @@ public class ConsistentHashRing
 
     private readonly int _virtualNodeCount;
 
+    private readonly HashSet<string> _physicalNodes = new();
+
     public int PositionCount => _ring.Count;
 
     public ConsistentHashRing(int virtualNodeCount = 100)
@@ -21,11 +23,14 @@ public class ConsistentHashRing
 
     public void AddNode(string nodeName)
     {
+        _physicalNodes.Add(nodeName);
+
         for (int i = 0; i < _virtualNodeCount; i++)
         {
             string virtualNodeName = $"{nodeName}#{i}";
 
-            uint virtualNodeHash = StableHash.GetHash(virtualNodeName);
+            uint virtualNodeHash =
+                StableHash.GetHash(virtualNodeName);
 
             _ring[virtualNodeHash] = nodeName;
         }
@@ -33,11 +38,14 @@ public class ConsistentHashRing
 
     public void RemoveNode(string nodeName)
     {
+        _physicalNodes.Remove(nodeName);
+
         for (int i = 0; i < _virtualNodeCount; i++)
         {
             string virtualNodeName = $"{nodeName}#{i}";
 
-            uint virtualNodeHash = StableHash.GetHash(virtualNodeName);
+            uint virtualNodeHash =
+                StableHash.GetHash(virtualNodeName);
 
             _ring.Remove(virtualNodeHash);
         }
@@ -62,5 +70,43 @@ public class ConsistentHashRing
         }
 
         return _ring.First().Value;
+    }
+
+    public List<string> GetPreferenceList(string key, int replicationFactor)
+    {
+        if (_ring.Count == 0)
+        {
+            throw new InvalidOperationException("The hash ring does not contain any nodes.");
+        }
+
+        if (replicationFactor <= 0)
+        {
+            throw new ArgumentException("Replication factor must be greater than zero.");
+        }
+
+        uint keyHash = StableHash.GetHash(key);
+
+        var preferenceList = new List<string>();
+
+        var clockwisePositions = _ring
+            .Where(position => position.Key >= keyHash)
+            .Concat(_ring.Where(position => position.Key < keyHash));
+
+        foreach (var position in clockwisePositions)
+        {
+            string physicalNode = position.Value;
+
+            if (!preferenceList.Contains(physicalNode))
+            {
+                preferenceList.Add(physicalNode);
+            }
+
+            if (preferenceList.Count == Math.Min(replicationFactor, _physicalNodes.Count))
+            {
+                break;
+            }
+        }
+
+        return preferenceList;
     }
 }

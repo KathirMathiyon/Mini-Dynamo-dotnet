@@ -223,4 +223,54 @@ public class ConsistentHashRingTests
 
         Assert.Equal(300, ring.PositionCount);
     }
+
+    [Fact]
+    public void PreferenceList_ShouldReturnThreeDistinctNodes()
+    {
+        var ring = new ConsistentHashRing(virtualNodeCount: 100);
+
+        ring.AddNode("Node-A");
+        ring.AddNode("Node-B");
+        ring.AddNode("Node-C");
+        ring.AddNode("Node-D");
+        ring.AddNode("Node-E");
+
+        var replicas = ring.GetPreferenceList("loan-101",replicationFactor: 3);
+
+        Assert.Equal(3, replicas.Count);
+
+        Assert.Equal(3, replicas.Distinct().Count());
+    }
+
+    [Fact]
+    public void PreferenceList_FirstNodeShouldMatchPrimaryNode()
+    {
+        var ring = new ConsistentHashRing(virtualNodeCount: 100);
+
+        ring.AddNode("Node-A");
+        ring.AddNode("Node-B");
+        ring.AddNode("Node-C");
+
+        string primaryNode = ring.GetNode("loan-101");
+
+        var replicas = ring.GetPreferenceList("loan-101",replicationFactor: 3);
+
+        Assert.Equal(primaryNode,replicas[0]);
+    }
+
+    [Fact]
+    public void PreferenceList_ShouldNotReturnMoreThanAvailableNodes()
+    {
+        var ring = new ConsistentHashRing(virtualNodeCount: 100);
+
+        ring.AddNode("Node-A");
+        ring.AddNode("Node-B");
+        ring.AddNode("Node-C");
+
+        var replicas = ring.GetPreferenceList("loan-101", replicationFactor: 5);
+
+        Assert.Equal(3, replicas.Count);
+
+        Assert.Equal(3, replicas.Distinct().Count());
+    }
 }
