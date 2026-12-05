@@ -316,6 +316,25 @@ dotnet test
 - [ ] Performance benchmarks
 - [ ] Architecture documentation
 
+### Replication & Consistency
+
+- [x] Preference lists
+- [x] N-way replication
+- [x] Write quorum
+- [ ] Read quorum
+- [ ] Vector clocks
+- [ ] Conflict resolution
+- [ ] Read repair
+
+### Fault Tolerance
+
+- [x] Basic node failure simulation
+- [ ] Sloppy quorum
+- [ ] Hinted handoff
+- [ ] Replica recovery
+- [ ] Network partition simulation
+- [ ] Gossip-based membership
+- [ ] 
 ---
 
 ## Tech Stack
