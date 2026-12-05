@@ -109,4 +109,37 @@ public class ConsistentHashRing
 
         return preferenceList;
     }
+
+    public List<string> GetAllNodesClockwise(string key)
+    {
+        if (_ring.Count == 0)
+        {
+            throw new InvalidOperationException(
+                "The hash ring does not contain any nodes.");
+        }
+
+        uint keyHash = StableHash.GetHash(key);
+
+        var clockwisePositions = _ring
+            .Where(position => position.Key >= keyHash)
+            .Concat(
+                _ring.Where(position => position.Key < keyHash));
+
+        var physicalNodes = new List<string>();
+
+        foreach (var position in clockwisePositions)
+        {
+            if (!physicalNodes.Contains(position.Value))
+            {
+                physicalNodes.Add(position.Value);
+            }
+
+            if (physicalNodes.Count == _physicalNodes.Count)
+            {
+                break;
+            }
+        }
+
+        return physicalNodes;
+    }
 }

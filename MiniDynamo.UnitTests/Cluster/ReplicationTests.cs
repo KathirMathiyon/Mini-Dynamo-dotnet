@@ -26,7 +26,7 @@ public class ReplicationTests
             ring.AddNode(nodeName);
         }
 
-        var cluster = new MiniDynamoCluster(ring,nodes,replicationFactor: 3, writeQuorum: 2);
+        var cluster = new MiniDynamoCluster(ring,nodes,replicationFactor: 3, writeQuorum: 2, readQuorum: 2);
 
         var value = new VersionedValue(Encoding.UTF8.GetBytes("ACTIVE"),version: 1);
 
@@ -68,7 +68,7 @@ public class ReplicationTests
             ring.AddNode(nodeName);
         }
 
-        var cluster = new MiniDynamoCluster(ring,nodes,replicationFactor: 3, writeQuorum: 2);
+        var cluster = new MiniDynamoCluster(ring,nodes,replicationFactor: 3, writeQuorum: 2, readQuorum: 2);
 
         var value = new VersionedValue(Encoding.UTF8.GetBytes("ACTIVE"),version: 1);
 
@@ -108,7 +108,7 @@ public class ReplicationTests
             ring.AddNode(nodeName);
         }
 
-        var cluster = new MiniDynamoCluster(ring,nodes,replicationFactor: 3, writeQuorum: 2);
+        var cluster = new MiniDynamoCluster(ring,nodes,replicationFactor: 3, writeQuorum: 2, readQuorum: 2);
 
         var replicas = cluster.GetReplicaNodes("loan-101");
 
@@ -141,7 +141,7 @@ public class ReplicationTests
             ring.AddNode(nodeName);
         }
 
-        var cluster = new MiniDynamoCluster(ring,nodes,replicationFactor: 3, writeQuorum: 2);
+        var cluster = new MiniDynamoCluster(ring,nodes,replicationFactor: 3, writeQuorum: 2, readQuorum: 2);
 
         var replicas =cluster.GetReplicaNodes("loan-101");
 
@@ -172,7 +172,7 @@ public class ReplicationTests
             ring.AddNode(nodeName);
         }
 
-        var cluster = new MiniDynamoCluster(ring,nodes,replicationFactor: 3,writeQuorum: 2);
+        var cluster = new MiniDynamoCluster(ring,nodes,replicationFactor: 3,writeQuorum: 2, readQuorum: 2);
 
         var replicas =cluster.GetReplicaNodes("loan-101");
 
@@ -212,7 +212,8 @@ public class ReplicationTests
             ring,
             nodes,
             replicationFactor: 3,
-            writeQuorum: 2);
+            writeQuorum: 2,
+            readQuorum: 2);
 
         var replicas =
             cluster.GetReplicaNodes("loan-101");
@@ -268,7 +269,8 @@ public class ReplicationTests
             ring,
             nodes,
             replicationFactor: 3,
-            writeQuorum: 2);
+            writeQuorum: 2,
+            readQuorum: 2);
 
         var value = new VersionedValue(
             Encoding.UTF8.GetBytes("ACTIVE"),
